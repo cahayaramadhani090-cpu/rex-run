@@ -1,0 +1,626 @@
+
+h2, h3 {
+    font-family: 'Bungee', sans-serif;
+    font-size: xx-large;
+    color: white;
+    -webkit-text-stroke: 1px rgb(0, 0, 0);
+    margin-inline: 40px;
+}
+
+h5 {
+    font-family: Roboto, sans-serif;
+    font-size: x-small;
+    color: rgb(0, 0, 0);
+    margin-inline: 40px;
+}
+
+#header {
+    display: flex;
+    justify-content: space-between;
+}
+
+#board {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-size: cover;
+    transition: background-image 1s ease-in-out;
+}
+
+#area {
+    width: 100vw;
+    height: 100%;
+}
+
+/* ANIMASI LARI */
+@keyframes lari {
+    0% {
+        background: url('images/dino/default/run1.png');
+        background-size: 100% 100%;
+    }
+
+    20% {
+        background: url('images/dino/default/run2.png');
+        background-size: 100% 100%;
+    }
+
+    50% {
+        background: url('images/dino/default/run7.png');
+        background-size: 100% 100%;
+    }
+
+    75% {
+        background: url('images/dino/default/run8.png');
+        background-size: 100% 100%;
+    }
+}
+
+/* DINO */
+#dino {
+    width: 110px;
+    height: 110px;
+    background: url('images/dino/default/run1.png');
+    background-size: 100% 100%;
+    position: absolute;
+    margin-bottom: 55px;
+    margin-left: 50px;
+    animation: lari 0.3s infinite;
+    transition: margin-bottom 0.8s ease;
+    bottom: 0;
+}
+
+#dino.freeze {
+    animation: none;
+    background: url('images/dino/default/run7.png');
+    background-size: 100% 100%;
+}
+
+/* BOX */
+.box {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 55px;
+    position: absolute;
+    background: url('images/obstacle/redbox.png');
+    background-size: 100% 100%;
+}
+
+.box.freeze {
+    animation: none;
+}
+
+/* KOIN */
+@keyframes coin {
+    100% {
+        background-position: -81px 0;
+    }
+}
+
+.coin_sprite {
+    display: block;
+    width: 15px;
+    height: 20px;
+    margin-bottom: 80px;
+    position: absolute;
+    bottom: 0;
+    background: url('images/coin/coin.png');
+    background-repeat: no-repeat;
+    background-color: transparent;
+    animation: coin 0.5s steps(5) infinite;
+    transform: scale(2);
+}
+
+/* GAME OVER */
+
+#game-over {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(380px, 85vw);
+    box-sizing: border-box;
+    padding: 25px 20px;
+
+    background: rgba(15, 18, 30, 0.92);
+    color: #ffffff;
+
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    text-align: center;
+}
+
+
+#game-over h2 {
+    margin: 0 0 15px;
+}
+
+#retry-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#retry-button:hover {
+    background: darkred;
+}
+
+/* EFEK LEDAKAN */
+@keyframes explode {
+    100% {
+        background-position: -1537px 0;
+    }
+}
+
+.explode {
+    display: block;
+    width: 128px;
+    height: 164px;
+    position: absolute;
+    margin-bottom: 55px;
+    background: url("images/effect/explode.png");
+    background-repeat: no-repeat;
+    background-color: transparent;
+    animation: explode 1s steps(12);
+    transform: scale(2);
+}
+
+/* BURUNG TERBANG */
+.bird {
+    width: 90px;
+    height: 75px;
+    position: absolute;
+    left: 100%;
+    bottom: 130px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* BOLA API */
+.fireball {
+    width: 45px;
+    height: 35px;
+    position: absolute;
+    background-image: url('images/projectile/fireball.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* MENU PILIH KARAKTER */
+#character-select {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.65);
+    font-family: 'Bungee', sans-serif;
+}
+
+.character-panel {
+    width: min(700px, 90%);
+    padding: 30px;
+    box-sizing: border-box;
+    background: #fff8e8;
+    border: 5px solid #795b3a;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.character-panel h2 {
+    margin: 0 0 5px;
+    color: #3d3025;
+    font-size: 28px;
+    -webkit-text-stroke: 0;
+}
+
+.character-panel p {
+    margin: 0 0 22px;
+    color: #5d4a38;
+    font-family: Arial, sans-serif;
+}
+
+.character-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.character-card {
+    min-width: 0;
+    padding: 12px 4px;
+    border: 3px solid #d3c9b7;
+    border-radius: 12px;
+    background: #fffdf6;
+    color: #333;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.character-card.selected {
+    border-color: #29965b;
+    background: #e8f8e9;
+    box-shadow: 0 0 0 2px #29965b;
+}
+
+.character-preview {
+    width: 100%;
+    height: 90px;
+    margin-bottom: 10px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.character-preview.green {
+    background-image: url('images/dino/default/run1.png');
+}
+
+.character-preview.blue {
+    background-image: url('images/dino/blue/run1.png');
+}
+
+.character-preview.red {
+    background-image: url('images/dino/red/run1.png');
+}
+
+.character-preview.pink {
+    background-image: url('images/dino/pink/run1.png');
+}
+
+#start-button {
+    margin-top: 25px;
+    padding: 14px 25px;
+    border: 3px solid #145d35;
+    border-radius: 10px;
+    background: #25844c;
+    color: white;
+    font-family: 'Bungee', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#start-button:hover {
+    background: #196a3b;
+}
+
+/* ANIMASI DINO TAMBAHAN */
+@keyframes lari-blue {
+    0% {
+        background-image: url('images/dino/blue/run1.png');
+    }
+
+    20% {
+        background-image: url('images/dino/blue/run2.png');
+    }
+
+    50% {
+        background-image: url('images/dino/blue/run7.png');
+    }
+
+    75% {
+        background-image: url('images/dino/blue/run8.png');
+    }
+}
+
+@keyframes lari-red {
+    0% {
+        background-image: url('images/dino/red/run1.png');
+    }
+
+    20% {
+        background-image: url('images/dino/red/run2.png');
+    }
+
+    50% {
+        background-image: url('images/dino/red/run7.png');
+    }
+
+    75% {
+        background-image: url('images/dino/red/run8.png');
+    }
+}
+
+@keyframes lari-pink {
+    0% {
+        background-image: url('images/dino/pink/run1.png');
+    }
+
+    20% {
+        background-image: url('images/dino/pink/run2.png');
+    }
+
+    50% {
+        background-image: url('images/dino/pink/run7.png');
+    }
+
+    75% {
+        background-image: url('images/dino/pink/run8.png');
+    }
+}
+
+#dino[data-character="blue"] {
+    animation-name: lari-blue;
+    background-image: url('images/dino/blue/run1.png');
+}
+
+#dino[data-character="red"] {
+    animation-name: lari-red;
+    background-image: url('images/dino/red/run1.png');
+}
+
+#dino[data-character="pink"] {
+    animation-name: lari-pink;
+    background-image: url('images/dino/pink/run1.png');
+}
+
+/* POSE SAAT BERHENTI ATAU MELOMPAT */
+#dino.freeze[data-character="blue"] {
+    background-image: url('images/dino/blue/run7.png');
+}
+
+#dino.freeze[data-character="red"] {
+    background-image: url('images/dino/red/run7.png');
+}
+
+#dino.freeze[data-character="pink"] {
+    background-image: url('images/dino/pink/run7.png');
+}
+
+@media (max-width: 520px) {
+    .character-panel {
+        padding: 18px 10px;
+    }
+
+    .character-card {
+        font-size: 10px;
+    }
+
+    .character-preview {
+        height: 60px;
+    }
+
+    .character-panel h2 {
+        font-size: 19px;
+    }
+}
+
+/* POWER-UP */
+
+
+.power-up {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 5;
+}
+
+
+.power-up.magnet {
+    background-image: url('images/powerup/magnet.png');
+}
+
+.power-up.shield {
+    background-image: url('images/powerup/shield.png');
+}
+
+.power-up.double-coin {
+    background-image: url('images/powerup/double-coin.png');
+}
+
+/* EFEK POWER-UP AKTIF */
+#dino.shield-active {
+    filter: drop-shadow(0 0 8px #43c8ff)
+            drop-shadow(0 0 14px #43c8ff);
+}
+
+#dino.magnet-active {
+    filter: drop-shadow(0 0 8px #ffd447);
+}
+
+#dino.double-coin-active {
+    filter: drop-shadow(0 0 8px #ffb52e);
+}
+
+
+/* =========================================
+   PICKUP EFFECT
+========================================= */
+
+.pickup-effect {
+    position: absolute;
+    z-index: 100;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.pickup-text {
+    position: absolute;
+    left: 0;
+    top: -15px;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+
+    color: #fff7a8;
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+
+    -webkit-text-stroke: 0.4px #a85c16;
+    text-shadow:
+        0 2px 0 #a85c16,
+        0 0 8px rgba(255, 221, 80, 0.9);
+
+    animation: reward-float 850ms ease-out forwards;
+}
+
+.pickup-sparkle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 8px;
+    height: 8px;
+
+    border-radius: 2px;
+    background: #fff7a8;
+    box-shadow: 0 0 8px #ffdb58;
+
+    animation: sparkle-burst 650ms ease-out forwards;
+}
+
+.pickup-sparkle:nth-child(even) {
+    width: 6px;
+    height: 6px;
+    background: #ffffff;
+}
+
+@keyframes sparkle-burst {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(
+            calc(-50% + var(--sparkle-x)),
+            calc(-50% + var(--sparkle-y))
+        ) scale(1.4);
+    }
+}
+
+@keyframes reward-float {
+    0% {
+        opacity: 0;
+        margin-top: 12px;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        margin-top: -45px;
+    }
+}
+
+/* =========================================
+   GAME OVER ENHANCEMENT
+========================================= */
+
+.game-over-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: min(290px, 90%);
+    margin: 15px auto;
+    font-family: Arial, sans-serif;
+}
+
+.game-over-title {
+    color: #ffe778;
+    font-size: clamp(27px, 5vw, 44px);
+    font-weight: 1000;
+    letter-spacing: 3px;
+    text-align: center;
+    margin: 8px 0 10px;
+
+    text-shadow:
+        0 3px 0 #a64e35,
+        0 0 16px rgba(255, 218, 91, 0.65);
+}
+
+.game-over-message {
+    color: #ffe778;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.game-over-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 10px 13px;
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    color: white;
+    font-size: 13px;
+}
+
+.game-over-stat strong {
+    font-size: 17px;
+    color: #fff0a6;
+}
+
+
+
+/* ANIMASI GAME OVER YANG SMOOTH */
+.game-over-animate {
+    animation: game-over-fade-in 500ms ease-out both;
+}
+
+@keyframes game-over-fade-in {
+    from {
+        opacity: 0;
+        translate: 0 12px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes game-over-pop {
+    0% {
+        opacity: 0.5;
+        transform: scale(0.85);
+    }
+
+    70% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

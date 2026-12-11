@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game Dino Run</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+</head>
+
+<body onclick="jump()">
+
+    <!-- MENU PILIH KARAKTER -->
+    <div id="character-select" onclick="event.stopPropagation()">
+
+        <div class="character-panel">
+
+            <h2>PILIH KARAKTER</h2>
+            <p>Pilih Dino favoritmu!</p>
+
+            <div class="character-options">
+
+                <button type="button"
+                    class="character-card selected"
+                    onclick="selectCharacter('green')">
+
+                    <div class="character-preview green"></div>
+                    <span>Dino Hijau</span>
+                </button>
+
+                <button type="button"
+                    class="character-card"
+                    onclick="selectCharacter('blue')">
+
+                    <div class="character-preview blue"></div>
+                    <span>Dino Biru</span>
+                </button>
+
+                <button type="button"
+                    class="character-card"
+                    onclick="selectCharacter('red')">
+
+                    <div class="character-preview red"></div>
+                    <span>Dino Merah</span>
+                </button>
+
+                <button type="button"
+                    class="character-card"
+                    onclick="selectCharacter('pink')">
+
+                    <div class="character-preview pink"></div>
+                    <span>Dino Pink</span>
+                </button>
+
+            </div>
+
+            <button type="button"
+                id="start-button"
+                onclick="startGame()">
+
+                MULAI BERMAIN
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- GAME DINO RUN -->
+    <div id="board" style="background-position:0px;">
+
+        <div id="header">
+
+            <h3>Score : <span id="score">0</span> m</h3>
+
+            <h5 style="position: fixed; text-align: center; left: 50%; transform: translateX(-50%);">
+                <div>Created by Cahaya Ramadani - 2605090104</div>
+            </h5>
+
+            <h3>Coin : <span id="coin">0</span></h3>
+
+            <h3>Best: <span id="best-score">0</span></h3>
+
+        </div>
+
+        <div id="area">
+            <div id="dino"></div>
+        </div>
+
+        <!-- GAME OVER -->
+        <div id="game-over">
+
+            <h2 style="text-align: center;">Game Over</h2>
+
+            <p>Skor Kamu: <span id="final_score">0</span></p>
+
+            <button id="retry-button" onclick="retryGame()">
+                Retry
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
